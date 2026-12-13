@@ -89,10 +89,10 @@ Blood Pressure: [Blood Pressure Service 1.1.1](https://www.bluetooth.com/specifi
 
 Current Time: [Current Time Service 1.1](https://www.bluetooth.com/specifications/specs/current-time-service-1-1/), Bluetooth SIG.
 
-Vendor EEPROM framing follows the public Omron WLP layout used by clients such as [omblepy](https://github.com/userx14/omblepy). Field names that this cuff did not confirm stay Unverified.
+Vendor EEPROM framing was read from the captures of this unit. Field names that this cuff did not confirm stay Unverified.
 
 ## License
 
 Copyright (c) 2026 Pavel Bychko.
 
-[CC BY 4.0](LICENSE). Contact: [https://abordage.dev](https://abordage.dev), `box@abordage.dev`.
+[CC BY 4.0](LICENSE)
