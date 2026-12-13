@@ -1,8 +1,8 @@
 # Security, unlock, and hosts
 
-Pairing, encryption, unlock codes, and what this unit did with a second host. Statuses: [README](../README.md#statuses). Pairing advertisement: [advertising.md](advertising.md). Memory session: [eeprom.md](eeprom.md).
+Pairing, encryption, unlock codes, the public default unlock key, and what this unit did with a second host. Statuses: [README](../README.md#statuses). Pairing advertisement: [advertising.md](advertising.md). Memory session: [eeprom.md](eeprom.md).
 
-Unlock and pairing keys are not in these notes.
+Pairing long-term keys are not in these notes. The public default unlock key is in [Unlock codes](#unlock-codes).
 
 ## Security Request
 
@@ -23,6 +23,8 @@ A new lab pair later the same day, without `-P-` and without a key write, did no
 ## Unlock codes
 
 Unlock is a write to `B305B680-…`: opcode `0x01` and 16 key bytes. The notify reply is 17 bytes. The first two bytes are the code below. The rest of the reply is not published here.
+
+The public default key of [omblepy](https://github.com/userx14/omblepy) is `deadbeaf12341234deadbeaf12341234`. omblepy writes that value on pair (`-p`) and uses the same 16 bytes on a later unlock. That key is public. A cuff paired with omblepy therefore expects it, unless a later client stored a different key.
 
 | Code   | When it appeared on this unit                                                                               |
 | ------ | ----------------------------------------------------------------------------------------------------------- |

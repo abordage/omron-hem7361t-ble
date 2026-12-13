@@ -29,6 +29,7 @@ flowchart LR
 - A connectable advertisement carries Flags, TX power, UUID `0x1810`, and 8 bytes of manufacturer data under `0x020E`. SCAN_RSP carries only the local name. [advertising.md](docs/advertising.md)
 - Memory lives behind vendor service `ECBE3980-…`. A stored bond, encryption, unlock prefix `8100`, start kind `8000`, then end kind `8f00`. [eeprom.md](docs/eeprom.md) [security.md](docs/security.md)
 - Unlock prefix `8100` is not proof of the right key. A wrong key and a zero key also returned `8100`, then the screen showed `err`. [security.md](docs/security.md#unlock-codes)
+- The public omblepy default unlock key is `deadbeaf12341234deadbeaf12341234`. [security.md](docs/security.md#unlock-codes)
 - The start reply is 24 bytes, kind `8000`. These notes keep length and kind only. [eeprom.md](docs/eeprom.md#start)
 - A 16-byte record holds systolic, diastolic, pulse, date, time, irregular heartbeat, and a checksum. Several other fields stay Unverified. [record-format.md](docs/record-format.md)
 - Blood Pressure Measurement `2A35` stayed silent for 300 s after a measurement. The cuff clock is the EEPROM block at `0x003C`, not Current Time `2A2B`. [gatt.md](docs/gatt.md)
@@ -55,7 +56,7 @@ Every statement in the documents carries one of two statuses.
 
 ## How the data was obtained
 
-A Linux host connected as a GATT client, one connection at a time, and logged advertisements, reads, writes, notifications, and errors. Screen numbers were read from the cuff and compared with the same dumps. Bonding used BlueZ. Some later connections loaded that stored bond into a second stack. Pairing keys, the unlock key, the device address, the full local name, raw captures, and live measurement numbers are not in these notes.
+A Linux host connected as a GATT client, one connection at a time, and logged advertisements, reads, writes, notifications, and errors. Screen numbers were read from the cuff and compared with the same dumps. Bonding used BlueZ. Some later connections loaded that stored bond into a second stack. Pairing keys, the device address, the full local name, raw captures, and live measurement numbers are not in these notes. The public omblepy default unlock key is in [security.md](docs/security.md#unlock-codes).
 
 Frames in the documents are hex, as assembled from the 16-byte notify chunks. A start reply is described by length and kind only.
 
@@ -77,7 +78,7 @@ These were never written to this cuff, on purpose.
 | ---------------------------------------------- | ---------------------------------------------------------------------------- |
 | [docs/advertising.md](docs/advertising.md)     | Advertisement, SCAN_RSP, manufacturer `0x020E`, pairing mode `-P-`           |
 | [docs/gatt.md](docs/gatt.md)                   | Services, DIS, Blood Pressure, Current Time, User Data, RACP, vendor service |
-| [docs/security.md](docs/security.md)           | Security Request, bond, unlock codes, connection parameters, two hosts       |
+| [docs/security.md](docs/security.md)           | Security Request, bond, default unlock key, unlock codes, two hosts          |
 | [docs/eeprom.md](docs/eeprom.md)               | Frame, start, counters, clock, slots, end                                    |
 | [docs/record-format.md](docs/record-format.md) | 16-byte record, Established fields, Unverified fields, checksum              |
 | [docs/errors.md](docs/errors.md)               | Empty cells, silent characteristics, `err`, rejected STP frames, clock lag   |

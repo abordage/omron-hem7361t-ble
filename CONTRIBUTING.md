@@ -9,7 +9,7 @@ Read [README.md](README.md) first, including [Statuses](README.md#statuses) and 
 - Edit `README.md` or a file in `docs/`.
 - Keep the existing English and the Established / Unverified statuses.
 - A new observation needs the frame kind, the UUID, or the cuff display that supports it.
-- Do not add scripts, captures, device addresses, serial numbers, unlock keys, start-reply payload bytes, live measurement dumps, or `.btsnoop` files.
+- Do not add scripts, captures, device addresses, serial numbers, pairing keys, a cuff-specific unlock key other than the public omblepy default, start-reply payload bytes, live measurement dumps, or `.btsnoop` files.
 
 ## Pull requests
 

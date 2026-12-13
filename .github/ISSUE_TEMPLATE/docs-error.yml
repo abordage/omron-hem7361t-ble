@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Do not attach device addresses, serial numbers, unlock keys, `.btsnoop` files, or other captures.
+        Do not attach device addresses, serial numbers, pairing keys, a cuff-specific unlock key other than the public omblepy default, `.btsnoop` files, or other captures.
   - type: input
     id: location
     attributes:
