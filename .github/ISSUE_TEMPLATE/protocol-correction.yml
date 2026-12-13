@@ -1,0 +1,36 @@
+name: Protocol correction
+description: A frame, UUID, or cuff behaviour in the notes looks wrong
+title: "protocol: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach device addresses, serial numbers, unlock keys, `.btsnoop` files, or other captures.
+  - type: dropdown
+    id: document
+    attributes:
+      label: Document
+      options:
+        - README.md
+        - docs/advertising.md
+        - docs/gatt.md
+        - docs/security.md
+        - docs/eeprom.md
+        - docs/record-format.md
+        - docs/errors.md
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What the notes say now
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What was observed
+      description: Include the command, the reply kind, or the cuff display. Mask addresses. Do not paste start-reply payload or live measurement dumps.
+    validations:
+      required: true
